@@ -21,7 +21,7 @@ Example corefiles are located [here](../corefile-examples)
 | stale_record_duration     | ❌        | duration | How long to keep serving stale records for clients/devices which are no longer present in the Omada controller. Specified in Go time [duration](https://pkg.go.dev/time#ParseDuration) format |
 | ignore_startup_errors     | ❌        | bool     | ignore connection/configuration errors to the omada controller on startup. Set this to true if you want coredns to startup even if unable to connect to omada (default false)                 |
 | fallthrough [ZONES...]    | ❌        | []string | Whether to enable fallthrough. If fallthrough statement is present but no zone is specified then defaults to all zones, equivilent to:<br> `fallthrough .`                                                                       |
-| network_domain NETWORK DOMAIN | ❌    | string   | DNS domain for a network that has no domain set on the controller. `NETWORK` is the network name or its subnet in CIDR notation. Can be repeated. See [Networks without a domain](#networks-without-a-domain) |
+| network_domain NETWORK DOMAIN | ❌    | string   | DNS domain for a network that has no domain set on the controller. `NETWORK` is the network name, its subnet in CIDR notation, or its VLAN ID. Can be repeated. See [Networks without a domain](#networks-without-a-domain) |
 | default_domain            | ❌        | string   | DNS domain for any other network without a domain (default: unset, those networks are skipped)                                                                                               |
 
 ## Credentials
@@ -39,9 +39,10 @@ Zones are built from the domain set on each LAN network in the controller, and n
 ```
 network_domain Default home.arpa
 network_domain 10.0.20.0/24 office.home.arpa
+network_domain 30 iot.home.arpa
 ```
 
-If `NETWORK` contains a `/` it is matched against the network's subnet, otherwise against its name (case-insensitive). The first matching line wins. `default_domain` covers every remaining network without a domain. A domain set on the controller always takes precedence.
+If `NETWORK` is a number it is matched against the network's VLAN ID, if it contains a `/` against its subnet, and otherwise against its name (case-insensitive). The first matching line wins. `default_domain` covers every remaining network without a domain. A domain set on the controller always takes precedence.
 
 ## Fallthrough behaviour
 

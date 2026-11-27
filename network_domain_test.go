@@ -10,7 +10,8 @@ import (
 func TestGetNetworkDomain(t *testing.T) {
 	byName, _ := parseNetworkDomain("Default", "home.arpa")
 	bySubnet, _ := parseNetworkDomain("10.0.20.0/24", "office.home.arpa")
-	c := config{network_domains: []networkDomain{byName, bySubnet}}
+	byVlan, _ := parseNetworkDomain("30", "iot.home.arpa")
+	c := config{network_domains: []networkDomain{byName, bySubnet, byVlan}}
 
 	tests := []struct {
 		network omada.OmadaNetwork
@@ -23,6 +24,8 @@ func TestGetNetworkDomain(t *testing.T) {
 		// subnet match uses network address and prefix length
 		{omada.OmadaNetwork{Name: "Office", Subnet: "10.0.20.1/24"}, "office.home.arpa"},
 		{omada.OmadaNetwork{Name: "Office", Subnet: "10.0.20.1/16"}, ""},
+		// VLAN ID match
+		{omada.OmadaNetwork{Name: "IoT", Subnet: "10.0.30.1/24", Vlan: 30}, "iot.home.arpa"},
 		// no match
 		{omada.OmadaNetwork{Name: "Guest", Subnet: "10.0.200.1/24"}, ""},
 	}

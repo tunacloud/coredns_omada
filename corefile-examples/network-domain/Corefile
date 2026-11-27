@@ -8,6 +8,7 @@
         refresh_minutes 1
         network_domain Default home.arpa
         network_domain 10.0.20.0/24 office.home.arpa
+        network_domain 30 iot.home.arpa
     }
     forward . 10.0.0.1
 }

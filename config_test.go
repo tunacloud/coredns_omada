@@ -133,6 +133,7 @@ func TestConfig(t *testing.T) {
 			site .*
 			network_domain Default home.arpa
 			network_domain 10.0.20.0/24 office.home.arpa.
+			network_domain 30 iot.home.arpa
 			default_domain other.home.arpa
 }`, false},
 
@@ -152,6 +153,15 @@ func TestConfig(t *testing.T) {
 			password test
 			site .*
 			network_domain 10.0.20.0/33 home.arpa
+}`, true},
+
+		// invalid value: network_domain VLAN ID out of range
+		{`omada {
+			controller_url https://10.0.0.1
+			username test
+			password test
+			site .*
+			network_domain 4095 home.arpa
 }`, true},
 
 		// invalid value: network_domain bad domain
